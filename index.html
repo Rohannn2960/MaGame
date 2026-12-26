@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1e1533" />
+  <title>Maze Buddies — Pixel Adventure</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="page-wrap">
+    <div id="game-shell">
+      <div id="game-container"></div>
+
+      <!-- Pixel-art RPG Dialogue Box Overlay -->
+      <div id="dialogue-box" class="hidden" role="dialog" aria-live="polite">
+        <div id="dialogue-portrait-wrap">
+          <img id="dialogue-portrait" src="" alt="" />
+          <span id="dialogue-expr" class="hidden" aria-hidden="true"></span>
+          <span id="dialogue-notes" class="hidden" aria-hidden="true">♪ ♫</span>
+        </div>
+        <div id="dialogue-body">
+          <div id="dialogue-header">
+            <span id="dialogue-name-badge">Friend</span>
+            <span id="dialogue-tag">Buddy</span>
+          </div>
+          <p id="dialogue-text"></p>
+          <div id="dialogue-footer">
+            <span id="dialogue-hint">Press <strong>E</strong> / <strong>SPACE</strong> or tap to close</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helpful Landscape Suggestion Overlay (portrait mobile during gameplay) -->
+      <div id="rotate-overlay" class="hidden" aria-live="polite">
+        <div class="rotate-card">
+          <div class="rotate-icon">📱↻</div>
+          <h2>Rotate for Best View!</h2>
+          <p>Turn your phone sideways to explore the maze comfortably.</p>
+          <button type="button" id="rotate-dismiss-btn">Play Anyway</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch / Mobile Controls: docked cleanly below canvas on portrait, translucent corner overlay on landscape -->
+    <div id="touch-controls" class="hidden" aria-label="Touch controls">
+      <div class="dpad" id="touch-dpad">
+        <button type="button" class="dpad-btn up" data-dir="up" aria-label="Move Up">▲</button>
+        <button type="button" class="dpad-btn left" data-dir="left" aria-label="Move Left">◄</button>
+        <button type="button" class="dpad-btn right" data-dir="right" aria-label="Move Right">►</button>
+        <button type="button" class="dpad-btn down" data-dir="down" aria-label="Move Down">▼</button>
+      </div>
+      <button type="button" id="touch-action-btn" aria-label="Interact with friend">E</button>
+    </div>
+  </div>
+
+  <!-- Local Phaser 3 bundle (no internet required) -->
+  <script src="vendor/phaser.min.js"></script>
+
+  <!-- Game Data -->
+  <script src="js/data/characters.js"></script>
+  <script src="js/data/dialogues.js"></script>
+  <script src="js/data/mazeData.js"></script>
+
+  <!-- Systems -->
+  <script src="js/systems/sound.js"></script>
+  <script src="js/systems/dialogue.js"></script>
+
+  <!-- Scenes -->
+  <script src="js/scenes/BootScene.js"></script>
+  <script src="js/scenes/SelectScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/HudScene.js"></script>
+  <script src="js/scenes/VictoryScene.js"></script>
+
+  <!-- Entry Point -->
+  <script src="js/main.js"></script>
+</body>
+</html>
